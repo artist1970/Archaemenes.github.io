@@ -81,5 +81,24 @@
      return "Let's try another example: if y + 5 = 12, subtract 5 from both sides and obtain y = 7. Checking matters: 7 + 5 = 12. A rule becomes clearer when we see why it works.";
    return null;
  }
- root.ArchaemenesConversationSkills=Object.freeze({version:"1.0.0",fresh,reply,modelConnected:false});
+ // Preschool is a closed choice interface, not a free-text mode.
+ const preschoolChoices=Object.freeze([
+  ["stories","📚","Stories","Let's find a story to read.","reading"],
+  ["learn","🔤","Learn","Look around. Can you find something round?","numbers"],
+  ["play","🎨","Play","Choose a game that looks fun.","rooms"],
+  ["discover","🌻","Discover","Can you spot a leaf? Look at its shape.","wonder"],
+  ["feelings","💛","Feelings","Feelings are okay. You can tell a trusted grown-up how you feel.","feelings"],
+  ["rest","🌈","Rest","Rest for a moment. You can play again when you are ready.",null]
+ ].map(([id,icon,label,text,route])=>Object.freeze({id,icon,label,text,route})));
+ const preschool=Object.freeze({
+  version:"1.0.0",mentorId:"archaemenes",mode:"wise-owl",audience:"preschool",
+  welcome:"Hello, little learner! What shall we explore?",
+  choices:()=>preschoolChoices.map(({id,icon,label})=>Object.freeze({id,icon,label})),
+  respond(id){
+   if(typeof id!=="string")return null;
+   const choice=preschoolChoices.find(item=>item.id===id);
+   return choice?Object.freeze({text:choice.text,route:choice.route}):null;
+  }
+ });
+ root.ArchaemenesConversationSkills=Object.freeze({version:"1.1.0",fresh,reply,preschool,modelConnected:false});
 })(window);
